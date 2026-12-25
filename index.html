@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>EasyShop — Everyday Essentials</title>
+  <title>eShop — Everyday Essentials</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -610,7 +610,7 @@
           </svg>
         </div>
         <h2 class="text-2xl font-semibold tracking-tight text-ink">Order Confirmed!</h2>
-        <p class="text-sm text-muted mt-1.5">Thank you for shopping with EasyShop. Your order has been received and is now being prepared.</p>
+        <p class="text-sm text-muted mt-1.5">Thank you for shopping with eShop. Your order has been received and is now being prepared.</p>
 
         <div class="mt-6 inline-flex flex-col items-center px-6 py-3.5 rounded-xl bg-ink text-white shadow-sm">
           <span class="text-[11px] uppercase tracking-wider font-semibold text-white/70">Order Number</span>
@@ -713,7 +713,7 @@
             Log In
           </button>
           <p class="text-[11px] text-center text-muted">
-            Demo account: <span class="font-semibold text-ink">demo@easyshop.eg</span> / <span class="font-semibold text-ink">Demo1234</span>
+            Demo account: <span class="font-semibold text-ink">demo@eShop.eg</span> / <span class="font-semibold text-ink">Demo1234</span>
           </p>
         </form>
 
@@ -782,7 +782,7 @@
   <!-- Footer -->
   <footer class="bg-ink text-white/75 border-t border-white/10 py-6 mt-auto">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/75">
-      <p class="text-white font-medium">Easy<span class="text-brand">Shop</span> — Everyday Essentials</p>
+      <p class="text-white font-medium">e<span class="text-brand">Shop</span> — Everyday Essentials</p>
       <p>All prices in EGP · Multiple payment methods available</p>
     </div>
   </footer>
@@ -1273,7 +1273,7 @@
 
     function simpleHash(str) {
       let h = 2166136261;
-      const input = 'easyshop_v1_' + String(str);
+      const input = 'eShop_v1_' + String(str);
       for (let i = 0; i < input.length; i++) {
         h ^= input.charCodeAt(i);
         h = Math.imul(h, 16777619);
@@ -1282,9 +1282,9 @@
     }
 
     const DEFAULT_USERS = {
-      'demo@easyshop.eg': {
+      'demo@eShop.eg': {
         name: 'Demo Customer',
-        email: 'demo@easyshop.eg',
+        email: 'demo@eShop.eg',
         passwordHash: simpleHash('Demo1234'),
         provider: 'Email',
       },
@@ -1292,7 +1292,7 @@
     state.users = { ...DEFAULT_USERS };
 
     try {
-      const savedCart = localStorage.getItem('easyshop_cart_v2');
+      const savedCart = localStorage.getItem('eShop_cart_v2');
       if (savedCart) {
         const parsed = JSON.parse(savedCart);
         if (parsed && typeof parsed === 'object') {
@@ -1305,21 +1305,21 @@
           });
         }
       }
-      const savedOrders = localStorage.getItem('easyshop_orders_v1');
+      const savedOrders = localStorage.getItem('eShop_orders_v1');
       if (savedOrders) {
         const parsedOrders = JSON.parse(savedOrders);
         if (parsedOrders && typeof parsedOrders === 'object') {
           state.orders = { ...SAMPLE_ORDERS, ...parsedOrders };
         }
       }
-      const savedUsers = localStorage.getItem('easyshop_users_v1');
+      const savedUsers = localStorage.getItem('eShop_users_v1');
       if (savedUsers) {
         const parsedUsers = JSON.parse(savedUsers);
         if (parsedUsers && typeof parsedUsers === 'object') {
           state.users = { ...DEFAULT_USERS, ...parsedUsers };
         }
       }
-      const savedSession = localStorage.getItem('easyshop_session_v1');
+      const savedSession = localStorage.getItem('eShop_session_v1');
       if (savedSession) {
         const parsedSession = JSON.parse(savedSession);
         if (parsedSession && parsedSession.email) {
@@ -1332,13 +1332,13 @@
 
     function persistCart() {
       try {
-        localStorage.setItem('easyshop_cart_v2', JSON.stringify(state.cart));
+        localStorage.setItem('eShop_cart_v2', JSON.stringify(state.cart));
       } catch (_) {}
     }
 
     function persistOrders() {
       try {
-        localStorage.setItem('easyshop_orders_v1', JSON.stringify(state.orders));
+        localStorage.setItem('eShop_orders_v1', JSON.stringify(state.orders));
       } catch (_) {}
     }
 
@@ -2430,11 +2430,11 @@
     // Authentication Functions (Registration, Login, Social, Logout, Password Reset)
     function persistAuth() {
       try {
-        localStorage.setItem('easyshop_users_v1', JSON.stringify(state.users));
+        localStorage.setItem('eShop_users_v1', JSON.stringify(state.users));
         if (state.currentUser) {
-          localStorage.setItem('easyshop_session_v1', JSON.stringify(state.currentUser));
+          localStorage.setItem('eShop_session_v1', JSON.stringify(state.currentUser));
         } else {
-          localStorage.removeItem('easyshop_session_v1');
+          localStorage.removeItem('eShop_session_v1');
         }
       } catch (_) {}
     }
@@ -2519,7 +2519,7 @@
         document.getElementById('authSubheading').textContent = 'Enter your registered email address to verify and reset your password.';
       } else if (mode === 'reset-confirm') {
         document.getElementById('authHeading').textContent = 'Set a new password';
-        document.getElementById('authSubheading').textContent = 'Create a new password for your EasyShop account.';
+        document.getElementById('authSubheading').textContent = 'Create a new password for your eShop account.';
       }
     }
 
@@ -2638,7 +2638,7 @@
       }
       const user = state.users[email];
       if (!user) {
-        showAuthFeedback('No account found for this email. Create an account or try demo@easyshop.eg.');
+        showAuthFeedback('No account found for this email. Create an account or try demo@eShop.eg.');
         return;
       }
       if (!user.passwordHash) {
