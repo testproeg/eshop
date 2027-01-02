@@ -1454,9 +1454,6 @@
       const container = document.getElementById('categoryFilters');
       container.innerHTML = CATEGORIES.map((cat) => {
         const active = state.activeCategory === cat;
-        const count = cat === 'All'
-          ? PRODUCTS.length
-          : PRODUCTS.filter((p) => p.category === cat).length;
         return `
           <button
             type="button"
@@ -1467,7 +1464,7 @@
                 : 'bg-white text-muted border-border hover:border-brand hover:text-brand'
             }"
           >
-            ${escapeHtml(cat)} <span class="${active ? 'text-brand' : 'text-muted/70'} ml-0.5">${count}</span>
+            ${escapeHtml(cat)}
           </button>
         `;
       }).join('');
